@@ -41,3 +41,9 @@ If a future scan identifies a credential, report only its type and file location
 The later `demo.py` extension adds a local-only server at 127.0.0.1. It has bounded slider and seed controls, no upload widgets, no arbitrary model loading and no secret inputs. Usage telemetry is disabled; CORS/XSRF protections stay enabled. Model state is session-local. A separate hash-verified demo lock is supplied. Public deployment would need a fresh access-control and resource-isolation review.
 
 Demo verification: all 10 tests passed, local server health returned `ok`, Gitleaks reported no leaks, and pip-audit reported no known vulnerabilities across 73 demo-lock packages. `.streamlit/secrets.toml` is excluded from Git and future Docker contexts. The server is local-only and does not provide public-service authentication.
+
+## Deployment preparation update (2026-10-15)
+
+Root `requirements.txt` now selects the full hashed demo lock. The lock includes platform-marked Linux watchdog and was regenerated with Python 3.14 universal resolution. Cloud compatibility constrains protobuf to the platform-documented supported major range. Hosted config binds externally with CORS/XSRF enabled and detailed browser errors hidden; `scripts/run_demo.py` is the safe loopback-only local entrypoint. This supersedes earlier local-only configuration descriptions in this report. See `DEPLOYMENT.md` for manual publication steps and verification limits.
+
+Deployment-preparation verification: fresh hashed pip installation and pip check passed; Linux-target installation and full dependency closure passed; 13 tests passed; audit found no known advisories across 73 applicable packages; secret scans found no leaks. Root `uv.toml` enforces hashes for the alternate cloud installer. Native Linux execution and actual hosted installation remain unverified until CI and manual deployment. No security bypasses or new secret exceptions were introduced.

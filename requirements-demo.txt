@@ -1,2 +1,4 @@
--r requirements.txt
+-r requirements-core.txt
 streamlit==1.66.0
+# Community Cloud documents protobuf <6; constrain its transitive resolver.
+protobuf>=3.20,<6

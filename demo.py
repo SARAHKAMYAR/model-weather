@@ -1,4 +1,4 @@
-"""Optional local demo: python -m streamlit run demo.py."""
+"""Optional local demo: python scripts/run_demo.py."""
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd

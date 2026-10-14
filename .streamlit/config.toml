@@ -1,5 +1,6 @@
 [server]
-address = "127.0.0.1"
+# Hosted server binding. Local launcher overrides this to 127.0.0.1.
+address = "0.0.0.0"
 enableCORS = true
 enableXsrfProtection = true
 maxUploadSize = 1
@@ -8,3 +9,6 @@ fileWatcherType = "none"
 
 [browser]
 gatherUsageStats = false
+
+[client]
+showErrorDetails = false

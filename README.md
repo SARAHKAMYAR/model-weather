@@ -47,7 +47,7 @@ The clean-test MAE was 14,295.53 synthetic currency units. At 80% floor-area noi
 Full per-run values: `results/noise_runs.csv`. Summary: `results/noise_summary.csv`. Recorded package versions: `results/environment.json`.
 
 ## Meaningful checks
-Nine unittest cases include checks that verify deterministic corruption, independent copies, unchanged clean features and targets, unchanged fitted coefficients and scaler statistics, zero-noise identity, positive damaged areas, invalid-level rejection, repeat counts, and training-only scaler means. No test requires increasing error.
+Experiment and security checks include tests that verify deterministic corruption, independent copies, unchanged clean features and targets, unchanged fitted coefficients and scaler statistics, zero-noise identity, positive damaged areas, invalid-level rejection, repeat counts, and training-only scaler means. No test requires increasing error.
 
 ## Limitations
 The synthetic target is linear, favoring linear regression. Rooms and area are sampled independently, unlike realistic housing data. One split, one model and one noise mechanism cannot establish general performance. Clipping affects large-noise behavior. This measures feature measurement error while true price stays fixed; it does not simulate houses physically changing size. It excludes missingness, correlated errors, shifts in market prices and real-world deployment conditions. Results may differ with seeds and versions.
@@ -64,13 +64,16 @@ From the project folder, with `.venv` activated:
 
 ```bash
 python -m pip install --require-hashes -r requirements-demo.lock.txt
-python -m streamlit run demo.py --server.address=127.0.0.1
+python scripts/run_demo.py
 ```
 
 Open http://127.0.0.1:8501 in your browser. Stop the server with Ctrl+C.
 
 Try the floor-area noise slider at 0%, 20% and 80%. Change the random seed to see different measurement errors. Select a test house and compare its original area, damaged area, unchanged correct price and the two predictions. The orange point on the chart represents your selected seed; the blue curve summarizes the original experiment's 20 repetitions. The metrics also show the 20-seed mean and SD at the slider's selected level. Download the current comparison as CSV if useful.
 
-The fixed synthetic dataset and model are created once per browser session. Slider and seed changes never retrain the model or overwrite saved experiment files. This optional Streamlit interface is separate from the first-version notebook and CLI. No credentials, file uploads, external datasets or model deserialization are used. Configuration binds the server to loopback, keeps CORS/XSRF protection enabled and disables usage telemetry. This local demo is not a publicly authenticated service; do not deploy it unchanged.
+The fixed synthetic dataset and model are created once per browser session. Slider and seed changes never retrain the model or overwrite saved experiment files. This optional Streamlit interface is separate from the first-version notebook and CLI. No credentials, file uploads, external datasets or model deserialization are used. The local launcher binds to loopback. Hosted configuration supports external access while retaining CORS/XSRF protection and hiding detailed errors. No private data or credentials are used. See [DEPLOYMENT.md](DEPLOYMENT.md) for the reviewed Community Cloud setup and its limitations.
 
-Run `python -m unittest discover -s tests -v` after installing the demo dependency to include the interactive-control regression check (10 tests total). Without Streamlit, the optional check is skipped.
+Run `python -m unittest discover -s tests -v` after installing the demo dependency to include the interactive-control regression check (13 tests total). Without Streamlit, the optional check is skipped.
+
+## Public Streamlit deployment
+Follow [DEPLOYMENT.md](DEPLOYMENT.md). Root `requirements.txt` automatically selects the complete hashed demo lock. Choose Python **3.14**, branch `main`, and entrypoint `demo.py`. The deployment tests guard dependency selection and the safe local launcher. Commit and push only after reviewing the diff and passing checks; hosting is a separate manual step.

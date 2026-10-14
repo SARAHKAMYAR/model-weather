@@ -1,0 +1,4 @@
+# Community Cloud may install requirements.txt with uv instead of pip.
+# Require hashes even when uv ignores the requirements-file flag.
+[pip]
+require-hashes = true
