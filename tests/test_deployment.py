@@ -22,7 +22,7 @@ class DeploymentChecks(unittest.TestCase):
             self.assertIn('==', package)
             self.assertIn('--hash=sha256:', package)
         self.assertTrue(any(line.startswith('watchdog==') for line in packages))
-        self.assertTrue(any(line.startswith('streamlit==1.66.0') for line in packages))
+        self.assertTrue(any(line.startswith('streamlit==1.69.0') for line in packages))
 
     def test_hosted_config_and_loopback_launcher(self):
         config = tomllib.loads((ROOT / '.streamlit/config.toml').read_text())
